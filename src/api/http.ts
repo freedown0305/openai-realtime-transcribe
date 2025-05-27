@@ -73,15 +73,17 @@ export const fetchSpeechSession = async (options?: {
 
         // 기본 파라미터만 사용 (noise reduction 제거)
         const requestData = {
-            input_audio_transcription: {
-                model: options?.model || 'gpt-4o-transcribe',
-                language: options?.language || 'ko'
-            }
+            model: options?.model || 'gpt-4o-mini-transcribe',
+            language: options?.language || 'ko',
+            input_audio_noise_reduction: 'near_field',
+            silence_duration_ms: 1500,
+            prefix_padding_ms: 300,
+            threshold: 0.7,
         };
 
         console.log('Sending request to backend:', requestData);
 
-        const response = await http.post<PresignedRes>('/openai/presigned', requestData);
+        const response = await http.post<PresignedRes>('/openai/realtime-transcription/presigned-key', requestData);
 
         console.log('Backend response:', response.data);
 
