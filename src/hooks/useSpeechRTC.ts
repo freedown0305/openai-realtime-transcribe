@@ -156,7 +156,7 @@ export const useSpeechRTC = () => {
 
             // 1. 백엔드에서 실시간 전사 세션 토큰 받아오기
             const sessionData = await fetchSpeechSession({
-                model: 'gpt-4o-transcribe',
+                model: 'gpt-4o-mini-transcribe',
                 language: 'ko'
             });
 
